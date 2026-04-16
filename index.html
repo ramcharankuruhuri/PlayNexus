@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlayNexus-GameStore</title>
+
+<style>
+:root {
+    --bg: #eef2f3;
+    --text: #111;
+    --card: #ffffff;
+    --accent: #000;
+}
+
+.dark {
+    --bg: #0f0f0f;
+    --text: #ffffff;
+    --card: #1a1a1a;
+    --accent: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    transition: 0.3s;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.nav-links a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 500;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-box input {
+    padding: 8px 14px;
+    border-radius: 20px;
+    border: none;
+}
+
+.toggle {
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 20px;
+    background: var(--accent);
+    color: var(--bg);
+}
+
+/* HERO */
+.hero {
+    max-width: 1200px;
+    margin: 30px auto;
+    height: 420px;
+    border-radius: 30px;
+    position: relative;
+    overflow: hidden;
+    background: 
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+        url("drop-your-best-cyberpunk-2077-wallpapers-zedge-is-filled-v0-8ovva1muyosc1.webp");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 60px;
+}
+
+.hero-content {
+    color: white;
+    max-width: 500px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero-buttons button {
+    padding: 14px 26px;
+    border-radius: 30px;
+    border: none;
+    font-weight: bold;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.primary {
+    background: black;
+    color: white;
+}
+
+.secondary {
+    background: white;
+    color: black;
+}
+
+/* GAMES */
+.section {
+    padding: 60px;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.game-card {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+.game-card:hover {
+    transform: translateY(-8px);
+}
+
+.game-card img {
+    width: 100%;
+    border-radius: 15px;
+}
+
+.game-card h3 {
+    margin: 10px 0 5px;
+}
+
+/* CONTACT */
+#contact {
+    padding: 50px;
+    text-align: center;
+}
+
+#contact a {
+    display: inline-block;
+    margin: 10px;
+    font-weight: bold;
+    color: var(--text);
+    text-decoration: none;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    opacity: 0.7;
+}
+
+
+
+.promo{
+  height:100vh;
+  background:
+    linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+    url("https://i.pinimg.com/1200x/ee/0f/24/ee0f242dceee7c181187b155970fea77.jpg");
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  padding:80px;
+  color:white;
+  overflow:hidden;
+}
+
+.promo-content{
+  max-width:520px;
+  animation:slideIn 1.2s ease forwards;
+}
+
+.promo h1{
+  font-size:64px;
+  font-weight:800;
+  line-height:1.1;
+  animation:glow 2s infinite alternate;
+}
+
+.promo p{
+  margin-top:15px;
+  font-size:20px;
+  opacity:.9;
+  animation:fadeUp 1.4s ease forwards;
+}
+
+.promo button{
+  margin-top:30px;
+  padding:14px 40px;
+  font-size:18px;
+  border-radius:40px;
+  background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.4);
+  color:white;
+  cursor:pointer;
+  backdrop-filter:blur(10px);
+  transition:.4s;
+  animation:pulse 2s infinite;
+}
+
+.promo button:hover{
+  background:white;
+  color:black;
+  transform:scale(1.08);
+}
+
+/* ANIMATIONS */
+@keyframes slideIn{
+  from{transform:translateX(120px);opacity:0}
+  to{transform:translateX(0);opacity:1}
+}
+
+@keyframes fadeUp{
+  from{transform:translateY(30px);opacity:0}
+  to{transform:translateY(0);opacity:1}
+}
+
+@keyframes glow{
+  from{text-shadow:0 0 15px #fff}
+  to{text-shadow:0 0 35px #fff}
+}
+
+@keyframes pulse{
+  0%{box-shadow:0 0 0 rgba(255,255,255,.6)}
+  70%{box-shadow:0 0 35px rgba(255,255,255,.6)}
+  100%{box-shadow:0 0 0 rgba(255,255,255,.6)}
+}
+  /* HERO ROW GAMES */
+    .hero-game{
+    display:flex;align-items:center;gap:40px;
+    margin:60px;padding:30px;border-radius:30px;background:var(--card)
+    }
+    .hero-game.reverse{flex-direction:row-reverse}
+    .hero-game img{width:45%;border-radius:25px;cursor:pointer}
+    .hero-game .info{max-width:500px}
+    .hero-game button{
+    margin-top:15px;padding:12px 26px;border:none;border-radius:25px;
+    background:var(--accent);color:var(--bg);cursor:pointer;font-weight:bold
+    }
+
+   
+.info-section{
+  display:flex;
+  min-height:100vh;
+  padding:60px;
+  gap:40px;
+}
+
+.info-card{
+  flex:1;
+  border-radius:30px;
+  padding:60px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  animation:cardFloat 10s ease-in-out infinite;
+  transition:.5s;
+}
+
+.info-card h2{
+  font-size:46px;
+  margin-bottom:20px;
+}
+
+.info-card p{
+  font-size:18px;
+  line-height:1.7;
+  opacity:.9;
+}
+
+.info-card button{
+  margin-top:30px;
+  padding:14px 36px;
+  font-size:17px;
+  border-radius:30px;
+  border:none;
+  cursor:pointer;
+  background:rgba(255,255,255,.2);
+  backdrop-filter:blur(10px);
+  transition:.4s;
+}
+
+.info-card button:hover{
+  transform:translateY(-6px) scale(1.05);
+  background:white;
+  color:black;
+}
+
+/* LEFT – GREEN */
+.info-card.green{
+  background:linear-gradient(135deg,#0f9b0f,#38ef7d);
+  color:white;
+  animation-delay:0s;
+}
+
+/* RIGHT – GREY */
+.info-card.grey{
+  background:linear-gradient(135deg,#2c2c2c,#4a4a4a);
+  color:white;
+  animation-delay:2s;
+}
+
+/* FLOATING + SLIDE */
+@keyframes cardFloat{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-16px)}
+  100%{transform:translateY(0)}
+}
+
+/* ENTRY ANIMATION */
+.info-card{
+  opacity:0;
+  transform:translateY(40px);
+  animation:
+    fadeSlide 1.2s ease forwards,
+    cardFloat 10s ease-in-out infinite;
+}
+
+@keyframes fadeSlide{
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* MOBILE */
+@media(max-width:900px){
+  .info-section{
+    flex-direction:column;
+  }
+}
+
+    /* EDGE TO EDGE GAME GRID FIX */
+.games-grid{
+  width:100%;
+  padding:40px 60px;   /* consistent edge spacing */
+  margin:0;
+  box-sizing:border-box;
+}
+
+/* REMOVE CENTERING ISSUES */
+body > .games-grid{
+  max-width:100%;
+}
+
+/* MOBILE – TRUE EDGE TO EDGE */
+@media(max-width:768px){
+  .games-grid{
+    padding:20px;
+    gap:16px;
+  }
+}
+
+
+    /* FLOATING BACKGROUND EFFECT */
+.promo{
+  animation:bgFloat 14s ease-in-out infinite;
+}
+
+@keyframes bgFloat{
+  0%{
+    background-position:50% 50%;
+  }
+  25%{
+    background-position:52% 47%;
+  }
+  50%{
+    background-position:50% 45%;
+  }
+  75%{
+    background-position:48% 47%;
+  }
+  100%{
+    background-position:50% 50%;
+  }
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+    
+    
+    
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">PlayNexus-GAMESTORE</div>
+    <div class="nav-links">
+        <a href="javascript:void(0)" onclick="scrollToHeroGames()">Games</a>
+<a href="javascript:void(0)" onclick="scrollToContact()">Contact</a>
+
+    </div>
+    <div class="nav-right">
+        <div class="search-box">
+            <input type="text" id="search" placeholder="Search games...">
+        </div>
+        <div class="toggle" onclick="toggleMode()">🌙</div>
+    </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+    <div class="hero-content">
+        <h1>LEVEL UP YOUR<br>GAMING EXPERIENCE</h1>
+        <div class="hero-buttons">
+            <button class="primary" onclick="scrollToGames()">Browse Games</button>
+            <button class="secondary" onclick="scrollToMods()">Mods</button>
+
+        </div>
+    </div>
+</div>
+
+<!-- GAMES -->
+<div class="games-grid" id="gameList">
+
+  <div class="game-card reveal" onclick="go('https://fitgirl-repacks.site/need-for-speed-heat/')">
+    <img src="2723.jpg">
+    <h3>Need For Speed</h3>
+    <p class="price">Free</p>
+  </div>
+
+  <div class="game-card reveal" onclick="go('https://fitgirl-repacks.site/sleeping-dogs-definitive-edition/')">
+    <img src="best-sleeping-dogs-background-1920-x-1200-scn75obgo7p2mxyf.webp">
+    <h3>Sleeping Dogs</h3>
+    <p class="price">Free</p>
+  </div>
+
+  <div class="game-card reveal" onclick="go('https://fitgirl-repacks.site/watch-dogs/')">
+    <img src="watch-dogs-wrqv292fcuavzp79.jpg">
+    <h3>Watch Dogs</h3>
+    <p class="price">Free</p>
+  </div>
+
+  <div class="game-card reveal" onclick="go('https://fitgirl-repacks.site/need-for-speed-payback/')">
+    <img src="payback-gridazic7g1bul0u.jpg">
+    <h3>NFS Payback</h3>
+    <p class="price">Free</p>
+  </div>
+
+  <div class="game-card reveal" onclick="go('https://fitgirl-repacks.site/assassins-creed-iii-remastered/')">
+    <img src="wallpapersden.com_assassin-s-creed-3-4k_3840x2160.jpg">
+    <h3>Assassin’s Creed</h3>
+    <p class="price">Free</p>
+  </div>
+
+  <div class="game-card reveal" onclick="go('https://fitgirl-repacks.site/call-of-duty-modern-warfare/')">
+    <img src="HD-wallpaper-call-of-duty-online-game-call-of-duty-games-pc-games-xbox-games-ps-games.jpg">
+    <h3>Call of Duty</h3>
+    <p class="price">Free</p>
+  </div>
+
+  <div class="game-card reveal" onclick="go('https://fitgirl-repacks.site/saints-row-iv-re-elected/')">
+    <img src="HD-wallpaper-saints-row-video-game-saints-row-iv-re-elected.jpg">
+    <h3>Saints Row</h3>
+    <p class="price">Free</p>
+  </div>
+
+  <div class="game-card reveal" onclick="go('https://fitgirl-repacks.site/cyberpunk-2077/')">
+    <img src="Cyberpunk-2077-Wallpaper-4K.jpg">
+    <h3>Cyberpunk 2077</h3>
+    <p class="price">Free</p>
+  </div>
+
+  <div class="game-card reveal" onclick="go('https://fitgirl-repacks.site/dragon-age-inquisition/')">
+    <img src="o3bpjq22dnh41.jpg">
+    <h3>Dragon Age X</h3>
+    <p class="price">Free</p>
+  </div>
+
+  <div class="game-card reveal" onclick="go('https://fitgirl-repacks.site/cyberpunk-2077/')">
+    <img src="HD-wallpaper-video-game-cyberpunk-2077-cyberpunk-futuristic-girl-night-rain-road-sword-warrior-weapon-woman.jpg">
+    <h3>Cyberpunk Girl</h3>
+    <p class="price">Free</p>
+  </div>
+
+</div>
+
+
+
+<!-- HERO STYLE GAMES -->
+<div class="hero-game">
+    
+  <img src="https://i.pinimg.com/1200x/2d/6b/78/2d6b788444cfbc5b797c9ccf8af1fbb1.jpg" onclick="go('https://fitgirl-repacks.site/cyberpunk-2077/')">
+  <div class="info">
+    <h2>Cyberpunk 2077</h2>
+    <p>Open-world RPG set in Night City.</p>
+    <button onclick="go('https://fitgirl-repacks.site/cyberpunk-2077/')">Download</button>
+  </div>
+</div>
+
+<div class="hero-game reverse">
+  <img src="https://i.pinimg.com/1200x/e6/34/91/e634910eaf185247b9f305b737a65ce8.jpg" onclick="go('https://fitgirl-repacks.site/watch-dogs/')">
+  <div class="info">
+    <h2>Watch Dogs</h2>
+    <p>Hack the city, control everything.</p>
+    <button onclick="go('https://fitgirl-repacks.site/watch-dogs/')">Download</button>
+  </div>
+</div>
+
+<div class="hero-game">
+  <img src="https://i.pinimg.com/1200x/b6/21/27/b621278268fa8c74e502b09155a8cb9c.jpg" onclick="go('https://fitgirl-repacks.site/assassins-creed-iii-remastered/')">
+  <div class="info">
+    <h2>Assassin’s Creed</h2>
+    <p>Historical stealth action adventure.</p>
+    <button onclick="go('https://fitgirl-repacks.site/assassins-creed-iii-remastered/')">Download</button>
+  </div>
+</div>
+
+<div class="hero-game reverse">
+  <img src="https://i.pinimg.com/1200x/66/9a/60/669a608038af6b156c91c39bf59e13c1.jpg" onclick="go('https://fitgirl-repacks.site/call-of-duty-modern-warfare/')">
+  <div class="info">
+    <h2>Call of Duty</h2>
+    <p>High-intensity FPS warfare.</p>
+    <button onclick="go('https://fitgirl-repacks.site/call-of-duty-modern-warfare/')">Download</button>
+  </div>
+</div>
+    
+
+<div class="promo" id="mods">
+
+  <div class="promo-content">
+    <h1> Game-Verse</h1>
+    <p>To mod games, unlock premium experiences and explore next-level gaming.</p>
+    <button onclick="go('https://vatsalvarma.github.io/GameVerse-Community/')">Join / Visit</button>
+  </div>
+</div>
+
+
+    <div class="info-section">
+
+  <div class="info-card green">
+    <h2>FitGirl Repacks</h2>
+    <p>
+      FitGirl is known for highly compressed game repacks that reduce download size
+      while keeping the original game experience intact.
+      <br><br>
+      ⚠️ Note: Modded and repacked games may carry legal and security risks.
+      Always understand game rights, licenses, and local laws before downloading.
+    </p>
+    <button onclick="go('https://fitgirl-repacks.site')">Visit Site</button>
+  </div>
+
+  <div class="info-card grey">
+    <h2>Game Mods & Community</h2>
+    <p>
+      Game mods enhance visuals, gameplay, and mechanics.
+      Learn how to safely install mods, manage files, and customize games
+      without breaking them.
+      <br><br>
+      Join the GameVerse community to explore tutorials, tools, and modding guides.
+    </p>
+    <button onclick="go('https://vatsalvarma.github.io/GameVerse-Community/')">
+      Visit Community
+    </button>
+  </div>
+
+</div>
+
+    
+<!-- CONTACT -->
+<div id="contact">
+    <h2>Contact Me</h2>
+    <p>hi guys download the games if u know the process if anything goes wrong iam not responsible download at your own risk</p>
+    <a href="https://github.com/ramcharankuruhuri" target="_blank">🐙 GitHub</a>
+    <a href="https://www.linkedin.com/in/ram-charan-kuruhuri-24777933b/" target="_blank">💼 LinkedIn</a>
+    <a href="mailto:ramcharankuruhuri39@gmail.com">📧 Email</a>
+</div>
+
+<footer>
+    © 2025 PlayNexus-GameStore | All Rights Reserved
+</footer>
+
+<script>
+
+  function toggleMode(){document.body.classList.toggle("dark")}
+  function go(url){window.open(url,"_blank")}
+
+  function scrollToGames(){
+    document.getElementById("hero-games")
+      .scrollIntoView({behavior:"smooth"});
+  }
+
+  function scrollToHeroGames(){
+    document.getElementById("hero-games")
+      .scrollIntoView({behavior:"smooth"});
+  }
+
+  function scrollToMods(){
+    document.getElementById("mods")
+      .scrollIntoView({behavior:"smooth"});
+  }
+
+  function scrollToContact(){
+    document.getElementById("contact")
+      .scrollIntoView({behavior:"smooth"});
+  }
+
+  document.getElementById("search").addEventListener("keyup",function(){
+    let val=this.value.toLowerCase()
+    document.querySelectorAll(".game-card").forEach(card=>{
+      card.style.display=card.innerText.toLowerCase().includes(val)?"block":"none"
+    })
+  })
+   
+  function toggleMode(){document.body.classList.toggle("dark")}
+  function go(url){window.open(url,"_blank")}
+
+  document.getElementById("search").addEventListener("keyup",function(){
+  let val=this.value.toLowerCase()
+  document.querySelectorAll(".game-card").forEach(card=>{
+  card.style.display=card.innerText.toLowerCase().includes(val)?"block":"none"
+  })
+  })
+</script>
+
+</body>
+</html>
