@@ -27,18 +27,3 @@ A modern and responsive gaming store website built using **HTML, CSS, and JavaSc
 * CSS3
 * JavaScript
 
-## 📬 Contact
-
-* GitHub: [https://github.com/vatsalvarma](https://github.com/vatsalvarma)
-* LinkedIn: [https://www.linkedin.com/in/vatsal-varma](https://www.linkedin.com/in/vatsal-varma)
-* Email: [gamesvatsal99@gmail.com](mailto:gamesvatsal99@gmail.com)
-
----
-
-## ⭐ Credits
-
-Designed & Developed by **Vatsal Varma**
-
----
-
-Feel free to ⭐ the repo if you like it!
